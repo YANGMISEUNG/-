@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>세종-공주 금강 힐링 트레킹 1박 2일 플래너</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#16a34a',
+                            600: '#15803d',
+                            700: '#166534',
+                            800: '#14532d',
+                            900: '#052e16',
+                        },
+                        river: {
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .text-size-sm { font-size: 0.9rem; }
+        .text-size-base { font-size: 1rem; }
+        .text-size-lg { font-size: 1.125rem; }
+        .text-size-xl { font-size: 1.25rem; }
+
+        .tab-active {
+            color: #15803d;
+            border-bottom: 3px solid #15803d;
+            font-weight: 700;
+        }
+        .tab-inactive {
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-inactive:hover {
+            color: #334155;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Style */
+        @media print {
+            .no-print { display: none !important; }
+            .print-full-width { width: 100% !important; margin: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header Navbar -->
+    <header class="bg-brand-900 text-white shadow-lg sticky top-0 z-50 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 text-slate-950 font-bold p-2.5 rounded-xl shadow-md">
+                    <i class="fa-solid fa-person-walking-luggage text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        세종-공주 금강 트레킹 1박 2일
+                        <span class="bg-emerald-500/20 text-emerald-300 text-xs px-2 py-0.5 rounded-full border border-emerald-400/30 font-normal">60대 부부 힐링 맞춤</span>
+                    </h1>
+                    <p class="text-xs text-slate-300">2026.09.16 (수) ~ 2026.09.17 (목)</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Actions & Font Adjuster -->
+            <div class="flex items-center space-x-2 mt-2 sm:mt-0 text-xs md:text-sm">
+                <!-- Text Size Adjuster -->
+                <div class="bg-brand-800 p-1 rounded-lg flex items-center border border-brand-700">
+                    <span class="px-2 text-slate-300 hidden sm:inline text-xs">글자 크기</span>
+                    <button onclick="changeFontSize(-1)" class="px-2 py-1 bg-brand-900 hover:bg-brand-700 rounded text-white font-bold" title="글자 작게">-</button>
+                    <button onclick="changeFontSize(1)" class="px-2 py-1 bg-brand-900 hover:bg-brand-700 rounded text-white font-bold" title="글자 크게">+</button>
+                </div>
+                <button onclick="toggleModal('gov-modal')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 shadow transition">
+                    <i class="fa-solid fa-hand-holding-dollar text-slate-900"></i>
+                    <span>지자체 지원금/할인</span>
+                </button>
+                <!-- Emergency Modal Trigger -->
+                <button onclick="toggleModal('emergency-modal')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-medium flex items-center gap-1 shadow transition">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span class="hidden sm:inline">비상 연락처</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 flex justify-around md:justify-start md:space-x-8">
+                <button id="tab-btn-itinerary" onclick="switchTab('itinerary')" class="tab-active py-3 px-4 font-semibold text-sm md:text-base flex items-center gap-2 transition-all">
+                    <i class="fa-regular fa-calendar-check text-lg"></i>
+                    <span>여행계획</span>
+                </button>
+                <button id="tab-btn-checklist" onclick="switchTab('checklist')" class="tab-inactive py-3 px-4 font-semibold text-sm md:text-base flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-clipboard-check text-lg"></i>
+                    <span>준비 체크리스트</span>
+                    <span id="checklist-badge" class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-bold ml-1">0%</span>
+                </button>
+                <button id="tab-btn-budget" onclick="switchTab('budget')" class="tab-inactive py-3 px-4 font-semibold text-sm md:text-base flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-calculator text-lg"></i>
+                    <span>여행 예산 & 가계부</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hotel & Overview Info Banner -->
+    <section class="bg-gradient-to-r from-slate-900 via-brand-900 to-river-700 text-white py-4 px-4 shadow-inner border-b border-slate-700">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs md:text-sm">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/10 p-2.5 rounded-xl text-amber-400">
+                    <i class="fa-solid fa-hotel text-2xl"></i>
+                </div>
+                <div>
+                    <div class="text-slate-300 text-xs font-medium">지정 숙소 (1박)</div>
+                    <div class="font-bold text-base text-white flex items-center gap-2 flex-wrap">
+                        코트야드 바이 메리어트 세종
+                        <span class="bg-emerald-500/20 text-emerald-300 text-xs font-normal px-2 py-0.5 rounded border border-emerald-500/30">세종 정부청사 및 금강 수변공원 인근</span>
+                    </div>
+                    <div class="text-slate-300 text-xs mt-0.5">
+                        <i class="fa-solid fa-location-dot text-red-400 mr-1"></i> 세종특별자치시 다솜3로 6 (어진동 647)
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                <a href="https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Sejong" target="_blank" rel="noopener noreferrer" 
+                   class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition text-xs shadow-md">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>숙소 구글맵 보기</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full text-size-base">
+
+        <!-- ==================== TAB 1: ITINERARY (여행계획) ==================== -->
+        <section id="tab-content-itinerary" class="space-y-6">
+            
+            <!-- Quick Date Filter & Search Bar -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
+                <!-- Day selector buttons -->
+                <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+                    <button onclick="filterItinerary('all')" id="day-btn-all" class="day-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-brand-600 text-white shadow-sm whitespace-nowrap">
+                        전체 일정 (1박 2일)
+                    </button>
+                    <button onclick="filterItinerary(1)" id="day-btn-1" class="day-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap">
+                        1일차 (9/16 세종 명소)
+                    </button>
+                    <button onclick="filterItinerary(2)" id="day-btn-2" class="day-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap">
+                        2일차 (9/17 금강 트레킹 & 공주)
+                    </button>
+                </div>
+
+                <!-- Print & Search -->
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <div class="relative w-full md:w-52">
+                        <input type="text" id="itinerary-search" oninput="searchItinerary()" placeholder="장소, 식당, 카페 검색..." 
+                               class="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+                    </div>
+                    <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium flex items-center gap-1 shadow whitespace-nowrap">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">인쇄/PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Senior Travel Tips Alert Bar -->
+            <div class="bg-emerald-50 border-l-4 border-brand-600 p-4 rounded-r-xl shadow-sm flex items-start gap-3">
+                <i class="fa-solid fa-person-hiking text-brand-600 text-xl mt-0.5"></i>
+                <div class="text-xs md:text-sm text-brand-900">
+                    <span class="font-bold text-brand-900">[60대 부부 금강 트레킹 가이드]</span>
+                    모든 일정은 대중교통(KTX/GTX/시외·시내버스)과 금강 수변 산책로를 활용한 여유로운 동선입니다. 2일차 오전에 진행되는 <strong>금강변 트레킹(약 12km)</strong>은 평지 데크길 위주이나 완주가 부담되실 경우 중간 버스를 활용하실 수 있습니다. 식사는 매식으로 아침·점심·저녁 및 고품격 지역 간식 카페까지 추천되어 있습니다.
+                </div>
+            </div>
+
+            <!-- Itinerary Days Container -->
+            <div id="itinerary-cards-list" class="space-y-8">
+                <!-- Dynamically rendered or pre-rendered cards -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: CHECKLIST (준비 체크리스트) ==================== -->
+        <section id="tab-content-checklist" class="hidden space-y-6">
+            <!-- Progress Overview Card -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-brand-600"></i>
+                            세종-공주 트레킹 준비 체크리스트
+                        </h2>
+                        <p class="text-xs md:text-sm text-slate-500 mt-1">대중교통 이용, 트레킹 장비, 신분증 및 상비약 등 필수 준비물을 확인하세요.</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="checklist-percent-text" class="text-3xl font-extrabold text-brand-600">0%</span>
+                        <div class="text-xs text-slate-400 font-medium">전체 완료율</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+                    <div id="checklist-progress-bar" class="bg-brand-600 h-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Custom Add Item Form -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-2">
+                <input type="text" id="new-checklist-input" placeholder="개인 추가 준비물 입력 (예: 선글라스, 양산)" 
+                       class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <select id="new-checklist-category" class="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
+                    <option value="transport">🚌 대중교통 & 신분증</option>
+                    <option value="trekking">🥾 트레킹 전용용품</option>
+                    <option value="clothes">🧳 의류 & 개인용품</option>
+                    <option value="medicine">💊 상비약 & 비상용품</option>
+                </select>
+                <button onclick="addCustomChecklistItem()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition flex items-center justify-center gap-1 shadow">
+                    <i class="fa-solid fa-plus"></i> 추가하기
+                </button>
+            </div>
+
+            <!-- Categories Container -->
+            <div id="checklist-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Category items populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: BUDGET (여행 예산 & 가계부) ==================== -->
+        <section id="tab-content-budget" class="hidden space-y-6">
+            
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Card 1: Total Estimated Budget -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">총 예상 예산 (2인 기준)</div>
+                    <div class="text-2xl font-bold text-slate-900" id="budget-total-krw">0 원</div>
+                    <div class="text-xs text-slate-400 mt-1">숙박/교통/식비/간식/입장료 포함</div>
+                </div>
+
+                <!-- Card 2: Spent Total -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-amber-600 uppercase tracking-wider mb-1">현재 입력 지출 총액</div>
+                    <div class="text-2xl font-bold text-amber-600" id="spent-total-krw">0 원</div>
+                    <div class="text-xs text-amber-700/70 mt-1">현장 지출 및 사전 결제 포함</div>
+                </div>
+
+                <!-- Card 3: Budget Balance -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-1">예산 잔액 (기준 450,000원)</div>
+                    <div class="text-2xl font-bold text-emerald-600" id="remaining-krw">0 원</div>
+                    <div class="text-xs text-emerald-700/70 mt-1">권장 예상 예비비 잔액</div>
+                </div>
+            </div>
+
+            <!-- Add Expense Log Form -->
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-brand-600"></i>
+                    지출 내역 추가하기
+                </h3>
+                <form id="expense-form" onsubmit="handleAddExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">일자</label>
+                        <select id="exp-date" class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white">
+                            <option value="09/16 (1일차)">09/16 (1일차 세종)</option>
+                            <option value="09/17 (2일차)">09/17 (2일차 공주)</option>
+                            <option value="사전 결제">사전 결제 (숙소/KTX 등)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">지출 항목명</label>
+                        <input type="text" id="exp-title" placeholder="예: 공산성 알밤카페, 석갈비" required 
+                               class="w-full p-2 text-xs border border-slate-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">카테고리</label>
+                        <select id="exp-category" class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white">
+                            <option value="식비">🍲 식비 (아침/점심/저녁)</option>
+                            <option value="간식/카페">☕ 간식 & 카페</option>
+                            <option value="교통">🚌 교통 (KTX/버스/택시)</option>
+                            <option value="숙박">🏨 숙박 (코트야드 세종)</option>
+                            <option value="입장료/기타">🎟️ 입장료 & 쇼핑</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">금액 (원 KRW)</label>
+                        <input type="number" id="exp-amount" placeholder="원 단위 금액 입력" min="0" required 
+                               class="w-full p-2 text-xs border border-slate-300 rounded-lg">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg text-xs transition shadow">
+                            <i class="fa-solid fa-plus mr-1"></i> 지출 기록
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Expense List Table -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                    <h3 class="font-bold text-slate-800 text-sm">지출 상세 내역</h3>
+                    <button onclick="resetBudgetToDefault()" class="text-xs text-red-600 hover:underline">
+                        <i class="fa-solid fa-rotate-right mr-1"></i>기본 예산안 초기화
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs md:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                                <th class="p-3">일자</th>
+                                <th class="p-3">카테고리</th>
+                                <th class="p-3">항목명</th>
+                                <th class="p-3 text-right">금액 (KRW)</th>
+                                <th class="p-3 text-center">삭제</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-table-body" class="divide-y divide-slate-100">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Emergency Contacts Modal -->
+    <div id="emergency-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-red-600"></i>
+                    긴급 비상 연락처
+                </h3>
+                <button onclick="toggleModal('emergency-modal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-3 text-xs md:text-sm">
+                <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+                    <div class="font-bold text-emerald-900">코트야드 바이 메리어트 세종 숙소</div>
+                    <div class="text-emerald-800 font-medium">전화: 044-330-3000</div>
+                    <div class="text-emerald-700 text-xs">주소: 세종특별자치시 다솜3로 6</div>
+                </div>
+
+    <!-- Local Government Support & Discount Modal -->
+    <div id="gov-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar text-amber-500"></i>
+                    세종·공주 지자체 여행 지원금 & 할인 혜택
+                </h3>
+                <button onclick="toggleModal('gov-modal')" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-xs md:text-sm">
+                <!-- Gongju Cyber Citizen -->
+                <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-amber-600 text-white font-bold text-[11px] px-2 py-0.5 rounded">개인 즉시 할인</span>
+                        <span class="font-extrabold text-amber-900 text-xs">공주시 사이버 시민증</span>
+                    </div>
+                    <p class="text-slate-700 text-xs leading-relaxed">
+                        공주시 온라인 회원 무료 가입 시 <strong>공산성, 무령왕릉, 석장리박물관 입장료 50% 할인</strong> 및 고마열차, 한옥마을 숙박 할인이 즉시 적용됩니다.
+                    </p>
+                    <a href="https://cyber.gongju.go.kr" target="_blank" class="inline-flex items-center gap-1 text-amber-700 hover:underline font-bold text-xs pt-1">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 사이버 공주시민증 신청하기
+                    </a>
+                </div>
+
+                <!-- Sejong Stamp Tour -->
+                <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-emerald-600 text-white font-bold text-[11px] px-2 py-0.5 rounded">모바일 쿠폰 지급</span>
+                        <span class="font-extrabold text-emerald-900 text-xs">세종시 모바일 스탬프투어</span>
+                    </div>
+                    <p class="text-slate-700 text-xs leading-relaxed">
+                        국립세종수목원, 금강보행교(이응다리) 등 세종 명소 3곳 이상 방문 후 GPS 모바일 도장을 찍으면 관내 카페/식음료점에서 사용 가능한 모바일 쿠폰 증정!
+                    </p>
+                </div>
+
+                <!-- Group Tour Incentive -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-slate-700 text-white font-bold text-[11px] px-2 py-0.5 rounded">여행사 유치 인센티브</span>
+                        <span class="font-extrabold text-slate-800 text-xs">지자체 단체관광 지원금</span>
+                    </div>
+                    <ul class="text-slate-600 text-xs space-y-1 list-disc list-inside leading-relaxed">
+                        <li><strong>세종시:</strong> 당일 1인 10,000원 / 1박 20,000~30,000원 지원 (여행사 사전 신청)</li>
+                        <li><strong>공주시:</strong> 20인 이상 단체 당일 10,000원 / 1박 15,000원 지원 (7일 전 사전 접수)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleModal('gov-modal')" class="w-full bg-slate-900 text-white font-semibold py-2.5 rounded-xl text-xs md:text-sm hover:bg-slate-800 transition">
+                확인 및 닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+            <p class="font-medium text-slate-300">세종-공주 금강 힐링 트레킹 1박 2일 - 60대 부부 전용 스마트 여행 가이드</p>
+            <p class="text-slate-500">본 웹앱은 단일 파일(index.html)로 구현되어 GitHub Pages 및 Vercel에서 즉시 배포할 수 있습니다.</p>
+            <p class="text-slate-600">© 2026 Sejong Gongju Geumgang Trekking Planner. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* Global State & Data Store */
+        let currentFontSize = 0; // -1, 0, 1
+        let currentTab = 'itinerary';
+        let currentDayFilter = 'all';
+
+        // Detailed 2 Days Itinerary Database
+        const itineraryData = [
+            {
+                day: 1,
+                date: "2026.09.16 (수)",
+                title: "집 출발 → 세종시 도착 & 세종 명소 둘러보기 (국립세종수목원 & 금강보행교)",
+                summary: "12:00 출발 → 15:20 세종시 도착(코트야드 세종) → 국립세종수목원 산책 → 금강보행교(이응다리) 야경 감상",
+                weatherTip: "9월 중순 세종시는 최고 25℃ 내외로 선선합니다. 수목원 야외 산책 시 모자와 얇은 바람막이가 유용합니다.",
+                coupleTip: "15:20 도착 후 호텔 체크인 및 여장을 풀고, 세종시 대중교통(B0/B2 버스 및 시내버스)을 이용해 편안히 이동합니다. 국립세종수목원 내 전기 카트나 무장애 길을 적극 활용하세요.",
+                meals: {
+                    breakfast: {
+                        name: "집에서 아침 식사 또는 출발 전 자택 식사",
+                        menu: "자택 든든한 아침 식사",
+                        price: "-",
+                        tip: "12시 출발에 맞춰 자택에서 가볍게 아침 겸 사전 식사를 마칩니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Home"
+                    },
+                    lunch: {
+                        name: "이동 중 휴게소 또는 KTX/GTX 역내 식사 (예: 오송역/천안아산역 맛집)",
+                        menu: "산채비빔밥 또는 정갈한 한식 정식",
+                        price: "2인 약 24,000원",
+                        tip: "12시 집 출발 후 세종으로 이동하는 동선 상 대중교통 거점 환승지에서 편안한 점심 식사를 진행합니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Osong+Station"
+                    },
+                    snack: {
+                        name: "국립세종수목원 사계절카페 / 도담동 베이커리",
+                        menu: "시그니처 자몽차 & 수제 수목원 쌀빵",
+                        price: "2인 약 14,000원",
+                        tip: "수목원 온실 관람 후 시원한 음료와 따뜻한 차로 휴식을 취하기 좋습니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=National+Sejong+Arboretum"
+                    },
+                    dinner: {
+                        name: "세종 밥상차려주는집 (세종 어진동 / 호텔 인근)",
+                        menu: "한상차림 한정식 (떡갈비, 보리굴비, 소불고기 & 솥밥)",
+                        price: "2인 약 46,000원",
+                        tip: "호텔 근처에 위치한 정갈한 한정식 집으로 반찬이 다양하고 자극적이지 않아 부부 식사로 제격입니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Sejong+Babsang+Charyeojunungip"
+                    }
+                },
+                schedule: [
+                    { time: "12:00", activity: "집에서 출발 (대중교통 이용)", detail: "GTX/KTX 및 시외버스를 이용해 세종특별자치시로 이동 시작", mapUrl: "https://www.google.com/maps/search/?api=1&query=Home" },
+                    { time: "15:20", activity: "세종시 도착 & 코트야드 바이 메리어트 세종 체크인", detail: "호텔 도착 후 체크인 및 트레킹용 가벼운 복장으로 정비", mapUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Sejong" },
+                    { time: "16:00", activity: "국립세종수목원 관람 (시내버스 221번/222번 이용)", detail: "국내 최초 도심형 국립수목원. 사계절 온실 및 온화한 야외 한국전통정원 산책", mapUrl: "https://www.google.com/maps/search/?api=1&query=National+Sejong+Arboretum" },
+                    { time: "17:30", activity: "수목원 카페 간식 및 티타임", detail: "수목원 내 정원 카페에서 한옥 뷰를 바라보며 차 한 잔의 여유", mapUrl: "https://www.google.com/maps/search/?api=1&query=National+Sejong+Arboretum" },
+                    { time: "18:30", activity: "저녁 식사 (세종 밥상차려주는집)", detail: "어진동 정갈한 한상차림 한정식으로 든든한 저녁 식사", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sejong+Babsang+Charyeojunungip" },
+                    { time: "20:00", activity: "금강보행교 (이응다리) 야경 보행 산책", detail: "국내 최초 복층 고리형 보행전용 다리. 금강 수변의 낭만적인 야경 산책", mapUrl: "https://www.google.com/maps/search/?api=1&query=Geumgang+Pedestrian+Bridge" },
+                    { time: "21:30", activity: "호텔 복귀 및 휴식", detail: "코트야드 세종 복귀 후 내일 금강 트레킹을 위한 휴식", mapUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Sejong" }
+                ]
+            },
+            {
+                day: 2,
+                date: "2026.09.17 (목)",
+                title: "숙소 → 공산성 금강변 트레킹 & 공주시 명소 (무령왕릉, 공산성, 제민천)",
+                summary: "오전: 금강 자전거/수변길 따라 공산성까지 트레킹(약 12km) → 점심(공주 석갈비) → 오후: 무령왕릉 & 공산성 & 제민천 한옥거리 → 18:30 공주 출발",
+                weatherTip: "금강변 트레킹은 햇살이 직접 내리묠 수 있으므로 모자, 선글라스, 자외선 차단제 및 충분한 수분을 준비하세요.",
+                coupleTip: "금강변 길은 완만한 평지길입니다. 걸으시다가 체력 부담 시 중간 버스정류장(장군면/청벽 인근)에서 공주 시내버스(500번대)를 이용하시면 공산성까지 편하게 연결됩니다.",
+                meals: {
+                    breakfast: {
+                        name: "코트야드 세종 호텔 조식 뷔페 (세종키친)",
+                        menu: "호텔 프리미엄 조식 (계란 요리, 전복죽, 샐러드, 계절 과일)",
+                        price: "투숙객 할인 (2인 약 60,000원)",
+                        tip: "트레킹을 위해 아침 일찍 영양가 높은 호텔 조식으로 충분한 에너지를 보충합니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Sejong"
+                    },
+                    lunch: {
+                        name: "예가 석갈비 (공주 신관동/공산성 인근)",
+                        menu: "공주 정통 돼지 석갈비 정식 & 구수한 청국장/돌솥밥",
+                        price: "2인 약 38,000원",
+                        tip: "뜨거운 돌판 위에 옷에 냄새 배지 않고 다 구워져 나오는 촉촉한 석갈비 맛집으로 트레킹 후 기력 회복에 최고입니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Yega+Seokgalbi+Gongju"
+                    },
+                    snack: {
+                        name: "공산성 앞 베이커리 밤마을",
+                        menu: "공주 특산물 밤파이, 알밤 타르트 & 시원한 밤라떼",
+                        price: "2인 약 15,000원",
+                        tip: "공주 명물 알밤으로 만든 고소한 밤파이와 밤라떼를 공산성 뷰카페에서 즐기실 수 있습니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Bakery+Bammal+Gongju"
+                    },
+                    dinner: {
+                        name: "공주 고마나루 쌈밥 정식 (공주 금성동)",
+                        menu: "직화 제육/우렁쌈밥 정식 & 싱싱한 유기농 쌈채소",
+                        price: "2인 약 34,000원",
+                        tip: "귀국/귀가 전 공주에서의 마지막 저녁 식사로 속이 편안한 건강식 쌈밥을 추천합니다.",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Gomanaru+Ssambap+Gongju"
+                    }
+                },
+                schedule: [
+                    { time: "07:30", activity: "호텔 조식 식사 & 체크아웃 준비", detail: "코트야드 세종 세종키친에서 든든하게 조식 후 트레킹 배낭 정비", mapUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Sejong" },
+                    { time: "08:30", activity: "호텔 체크아웃 & 금강 수변 트레킹 시작", detail: "호텔 출발 → 금강 수변공원 진입 → 공주 공산성 방면 트레킹 출발 (금강길 따라 약 12km)", mapUrl: "https://www.google.com/maps/search/?api=1&query=Geumgang+Waterfront+Park" },
+                    { time: "10:30", activity: "금강 청벽 & 불티교 인근 중간 휴식", detail: "금강 수변 데크길 쉼터에서 시원한 물 보충 및 금강 풍경 감상 (필요시 버스 환승 가능)", mapUrl: "https://www.google.com/maps/search/?api=1&query=Geumgang+River" },
+                    { time: "11:50", activity: "공주 공산성 도착 및 트레킹 완료", detail: "금강 철교를 건너 유네스코 세계유산 공산성 입구 도착", mapUrl: "https://www.google.com/maps/search/?api=1&query=Gongsanseong+Fortress" },
+                    { time: "12:00", activity: "점심 식사 (공주 예가 석갈비)", detail: "트레킹 후 구워나오는 원기회복 석갈비와 영양 돌솥밥 식사", mapUrl: "https://www.google.com/maps/search/?api=1&query=Yega+Seokgalbi+Gongju" },
+                    { time: "13:20", activity: "공주 명소 1: 무령왕릉과 왕릉원 (무령왕릉)", detail: "백제웅진기 왕족들의 무덤군. 전시관 관람 및 고즈넉한 숲길 산책", mapUrl: "https://www.google.com/maps/search/?api=1&query=Royal+Tombs+of+Muryeong" },
+                    { time: "15:00", activity: "공주 명소 2: 공산성 성곽길 유유자적 산책", detail: "금강이 한눈에 내려다보이는 역사 깊은 성곽길 걸어보기", mapUrl: "https://www.google.com/maps/search/?api=1&query=Gongsanseong+Fortress" },
+                    { time: "16:20", activity: "간식 & 카페 (베이커리 밤마을) 및 제민천 한옥골목", detail: "공산성 맞은편 베이커리 밤마을에서 밤파이 간식 후 제민천 원도심 한옥 골목길 구경", mapUrl: "https://www.google.com/maps/search/?api=1&query=Bakery+Bammal+Gongju" },
+                    { time: "17:30", activity: "저녁 식사 (고마나루 쌈밥 정식)", detail: "공주 여행을 마무리하는 건강하고 풍성한 유기농 쌈밥 저녁 식사", mapUrl: "https://www.google.com/maps/search/?api=1&query=Gomanaru+Ssambap+Gongju" },
+                    { time: "18:30", activity: "공주 출발 (귀가 길 오름)", detail: "공주 종합버스터미널 또는 공주역(KTX) 이동 후 집으로 귀가 (18:30 출발)", mapUrl: "https://www.google.com/maps/search/?api=1&query=Gongju+Comprehensive+Bus+Terminal" }
+                ]
+            }
+        ];
+
+        // Default Checklist Items
+        const defaultChecklist = [
+            { id: 1, category: 'transport', text: 'KTX/버스티켓 예매 내역 및 신분증 지참', checked: true },
+            { id: 2, category: 'transport', text: '교통카드 (후불 신용카드 또는 충전식 교통카드)', checked: true },
+            { id: 3, category: 'transport', text: '코트야드 세종 호텔 예약 확정서', checked: true },
+            { id: 4, category: 'trekking', text: '편안한 트레킹화 또는 쿠션 운동화 착용', checked: true },
+            { id: 5, category: 'trekking', text: '트레킹용 가벼운 배낭 및 보온/냉수 텀블러', checked: false },
+            { id: 6, category: 'trekking', text: '햇볕 차단용 모자, 선글라스, 자외선 차단제', checked: false },
+            { id: 7, category: 'clothes', text: '아침/저녁 바람막이 가디건 또는 얇은 자켓', checked: false },
+            { id: 8, category: 'clothes', text: '여벌 속옷 및 양말 (트레킹 후 교체용)', checked: false },
+            { id: 9, category: 'medicine', text: '개인 복용약 (혈압약, 영양제 등)', checked: false },
+            { id: 10, category: 'medicine', text: '응급 상비약 (근육통 파스, 소화제, 밴드)', checked: true },
+            { id: 11, category: 'medicine', text: '휴대폰 보조배터리 및 충전 케이블', checked: false }
+        ];
+
+        // Default Expenses
+        const defaultExpenses = [
+            { id: 1, date: '사전 결제', category: '숙박', title: '코트야드 세종 1박 (2인)', amount: 180000 },
+            { id: 2, date: '사전 결제', category: '교통', title: '대중교통 왕복 (KTX/시외버스 2인)', amount: 65000 },
+            { id: 3, date: '09/16 (1일차)', category: '식비', title: '1일차 점심 (환승역 한식)', amount: 24000 },
+            { id: 4, date: '09/16 (1일차)', category: '간식/카페', title: '수목원 카페 음료 & 쌀빵', amount: 14000 },
+            { id: 5, date: '09/16 (1일차)', category: '식비', title: '1일차 저녁 (세종 밥상차려주는집 한정식)', amount: 46000 },
+            { id: 6, date: '09/17 (2일차)', category: '식비', title: '2일차 아침 (호텔 조식 2인)', amount: 60000 },
+            { id: 7, date: '09/17 (2일차)', category: '식비', title: '2일차 점심 (공주 예가 석갈비)', amount: 38000 },
+            { id: 8, date: '09/17 (2일차)', category: '간식/카페', title: '베이커리 밤마을 밤파이 & 카페', amount: 15000 },
+            { id: 9, date: '09/17 (2일차)', category: '식비', title: '2일차 저녁 (공주 고마나루 쌈밥)', amount: 34000 },
+            { id: 10, date: '09/17 (2일차)', category: '입장료/기타', title: '수목원 & 무령왕릉 & 공산성 입장료 (2인)', amount: 12000 }
+        ];
+
+        let userChecklist = [];
+        let userExpenses = [];
+
+        // Application Initialization
+        window.onload = function() {
+            loadStoredData();
+            renderItinerary();
+            renderChecklist();
+            renderBudget();
+        };
+
+        // Load data from LocalStorage
+        function loadStoredData() {
+            const savedChecklist = localStorage.getItem('gongju_checklist_v1');
+            if (savedChecklist) {
+                userChecklist = JSON.parse(savedChecklist);
+            } else {
+                userChecklist = [...defaultChecklist];
+            }
+
+            const savedExpenses = localStorage.getItem('gongju_expenses_v1');
+            if (savedExpenses) {
+                userExpenses = JSON.parse(savedExpenses);
+            } else {
+                userExpenses = [...defaultExpenses];
+            }
+        }
+
+        // Font Size Adjuster
+        function changeFontSize(delta) {
+            currentFontSize = Math.max(-1, Math.min(1, currentFontSize + delta));
+            const container = document.getElementById('app-container');
+            container.classList.remove('text-size-sm', 'text-size-base', 'text-size-lg', 'text-size-xl');
+            if (currentFontSize === -1) container.classList.add('text-size-sm');
+            else if (currentFontSize === 0) container.classList.add('text-size-base');
+            else if (currentFontSize === 1) container.classList.add('text-size-lg');
+        }
+
+        // Modal Handler
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.toggle('hidden');
+            }
+        }
+
+        // Tab Switching Handler
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['itinerary', 'checklist', 'budget'];
+            
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const content = document.getElementById(`tab-content-${t}`);
+                if (t === tab) {
+                    btn.className = "tab-active py-3 px-4 font-semibold text-sm md:text-base flex items-center gap-2 transition-all";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "tab-inactive py-3 px-4 font-semibold text-sm md:text-base flex items-center gap-2 transition-all";
+                    content.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter Itinerary Days
+        function filterItinerary(day) {
+            currentDayFilter = day;
+            
+            // Update filter button UI
+            document.querySelectorAll('.day-filter-btn').forEach(btn => {
+                btn.className = "day-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap";
+            });
+
+            const activeBtn = document.getElementById(`day-btn-${day}`);
+            if (activeBtn) {
+                activeBtn.className = "day-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-brand-600 text-white shadow-sm whitespace-nowrap";
+            }
+
+            renderItinerary();
+        }
+
+        // Search Itinerary
+        function searchItinerary() {
+            renderItinerary();
+        }
+
+        // Render Itinerary Function
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-cards-list');
+            const searchKeyword = document.getElementById('itinerary-search').value.trim().toLowerCase();
+
+            let filteredDays = itineraryData;
+
+            if (currentDayFilter !== 'all') {
+                filteredDays = itineraryData.filter(d => d.day === parseInt(currentDayFilter));
+            }
+
+            if (searchKeyword) {
+                filteredDays = filteredDays.filter(d => 
+                    d.title.toLowerCase().includes(searchKeyword) ||
+                    d.summary.toLowerCase().includes(searchKeyword) ||
+                    d.meals.lunch.name.toLowerCase().includes(searchKeyword) ||
+                    d.meals.dinner.name.toLowerCase().includes(searchKeyword) ||
+                    d.schedule.some(s => s.activity.toLowerCase().includes(searchKeyword) || s.detail.toLowerCase().includes(searchKeyword))
+                );
+            }
+
+            if (filteredDays.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-xl text-center text-slate-500 border border-slate-200">
+                        <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-300"></i>
+                        <p class="font-bold">검색 결과가 없습니다.</p>
+                        <p class="text-xs text-slate-400 mt-1">다른 키워드로 검색하거나 필터를 해제해 보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredDays.map(day => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden transition hover:shadow-lg">
+                    <!-- Day Header -->
+                    <div class="${day.day === 1 ? 'bg-gradient-to-r from-slate-900 via-brand-900 to-slate-800' : 'bg-gradient-to-r from-river-700 via-brand-800 to-slate-900'} text-white p-4 md:p-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-emerald-500 text-slate-950 font-extrabold px-3 py-1 rounded-xl text-sm md:text-base shadow">
+                                    DAY ${day.day}
+                                </span>
+                                <div>
+                                    <span class="text-xs opacity-90 font-medium block text-emerald-300">${day.date}</span>
+                                    <h3 class="text-base md:text-lg font-bold text-white">${day.title}</h3>
+                                </div>
+                            </div>
+                            <div class="text-xs bg-black/20 px-3 py-1.5 rounded-lg border border-white/10 text-slate-200">
+                                <i class="fa-solid fa-route text-amber-400 mr-1"></i> ${day.summary}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 md:p-6 space-y-6">
+                        <!-- Tips Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                            <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl flex items-start gap-2">
+                                <i class="fa-solid fa-cloud-sun text-blue-600 text-base mt-0.5"></i>
+                                <div>
+                                    <strong class="text-blue-900 block font-bold">날씨 & 복장 팁</strong>
+                                    <span class="text-blue-800">${day.weatherTip}</span>
+                                </div>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-start gap-2">
+                                <i class="fa-solid fa-user-check text-emerald-600 text-base mt-0.5"></i>
+                                <div>
+                                    <strong class="text-emerald-900 block font-bold">60대 부부 트레킹 가이드</strong>
+                                    <span class="text-emerald-800">${day.coupleTip}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RECOMMENDED MEALS SECTION (아침, 점심, 저녁, 간식 매식 반영) -->
+                        <div class="bg-slate-50 border-2 border-brand-500/30 p-4 rounded-2xl relative shadow-sm space-y-3">
+                            <div class="bg-brand-600 text-white font-bold text-xs px-3 py-1 rounded-full shadow inline-flex items-center gap-1">
+                                <i class="fa-solid fa-utensils"></i> 일자별 맞춤 매식 추천 (아침·점심·저녁·간식)
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs md:text-sm pt-1">
+                                <!-- Breakfast -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">🥣 아침</span>
+                                        <h5 class="font-bold text-slate-900 mt-1">${day.meals.breakfast.name}</h5>
+                                        <p class="text-slate-600 text-xs mt-0.5">${day.meals.breakfast.menu}</p>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center">
+                                        <span class="text-[11px] text-slate-400">${day.meals.breakfast.price}</span>
+                                        <a href="${day.meals.breakfast.mapUrl}" target="_blank" class="text-brand-600 hover:underline font-bold text-xs flex items-center gap-0.5">
+                                            지도 <i class="fa-solid fa-location-dot"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Lunch -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">🍲 점심</span>
+                                        <h5 class="font-bold text-slate-900 mt-1">${day.meals.lunch.name}</h5>
+                                        <p class="text-slate-600 text-xs mt-0.5">${day.meals.lunch.menu}</p>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center">
+                                        <span class="text-[11px] text-slate-400">${day.meals.lunch.price}</span>
+                                        <a href="${day.meals.lunch.mapUrl}" target="_blank" class="text-brand-600 hover:underline font-bold text-xs flex items-center gap-0.5">
+                                            지도 <i class="fa-solid fa-location-dot"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Snack -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">☕ 간식&카페</span>
+                                        <h5 class="font-bold text-slate-900 mt-1">${day.meals.snack.name}</h5>
+                                        <p class="text-slate-600 text-xs mt-0.5">${day.meals.snack.menu}</p>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center">
+                                        <span class="text-[11px] text-slate-400">${day.meals.snack.price}</span>
+                                        <a href="${day.meals.snack.mapUrl}" target="_blank" class="text-brand-600 hover:underline font-bold text-xs flex items-center gap-0.5">
+                                            지도 <i class="fa-solid fa-location-dot"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Dinner -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">🍱 저녁</span>
+                                        <h5 class="font-bold text-slate-900 mt-1">${day.meals.dinner.name}</h5>
+                                        <p class="text-slate-600 text-xs mt-0.5">${day.meals.dinner.menu}</p>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center">
+                                        <span class="text-[11px] text-slate-400">${day.meals.dinner.price}</span>
+                                        <a href="${day.meals.dinner.mapUrl}" target="_blank" class="text-brand-600 hover:underline font-bold text-xs flex items-center gap-0.5">
+                                            지도 <i class="fa-solid fa-location-dot"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Activities -->
+                        <div class="space-y-3 pt-2">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200 pb-2">
+                                <i class="fa-regular fa-clock text-brand-600"></i>
+                                시간대별 상세 이동 및 동선
+                            </h4>
+                            <div class="space-y-3">
+                                ${day.schedule.map(item => `
+                                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100/80 transition">
+                                        <div class="bg-brand-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
+                                            ${item.time}
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="font-bold text-slate-900 text-xs md:text-sm flex flex-wrap items-center justify-between gap-2">
+                                                <span>${item.activity}</span>
+                                                <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer" 
+                                                   class="text-[11px] bg-white hover:bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded border border-slate-300 flex items-center gap-1 font-semibold transition">
+                                                    <i class="fa-solid fa-map-pin text-red-500"></i> 구글맵 연결
+                                                </a>
+                                            </div>
+                                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.detail}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Checklist Function
+        function renderChecklist() {
+            const container = document.getElementById('checklist-categories-container');
+            
+            const categoryNames = {
+                transport: { title: '🚌 대중교통 & 신분증', color: 'border-blue-200 bg-blue-50/50' },
+                trekking: { title: '🥾 금강 트레킹 전용 용품', color: 'border-emerald-200 bg-emerald-50/50' },
+                clothes: { title: '🧳 의류 & 개인용품', color: 'border-purple-200 bg-purple-50/50' },
+                medicine: { title: '💊 상비약 & 전자기기', color: 'border-rose-200 bg-rose-50/50' }
+            };
+
+            const grouped = {};
+            Object.keys(categoryNames).forEach(cat => grouped[cat] = []);
+
+            userChecklist.forEach(item => {
+                if (!grouped[item.category]) grouped[item.category] = [];
+                grouped[item.category].push(item);
+            });
+
+            // Calculate progress
+            const total = userChecklist.length;
+            const checkedCount = userChecklist.filter(i => i.checked).length;
+            const percent = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+
+            document.getElementById('checklist-percent-text').innerText = `${percent}%`;
+            document.getElementById('checklist-badge').innerText = `${percent}%`;
+            document.getElementById('checklist-progress-bar').style.width = `${percent}%`;
+
+            container.innerHTML = Object.keys(categoryNames).map(catKey => {
+                const catInfo = categoryNames[catKey];
+                const items = grouped[catKey] || [];
+
+                return `
+                    <div class="bg-white rounded-2xl border ${catInfo.color} p-5 shadow-sm space-y-3">
+                        <h3 class="font-bold text-slate-900 text-base flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span>${catInfo.title}</span>
+                            <span class="text-xs font-normal text-slate-500">${items.filter(i => i.checked).length} / ${items.length} 완료</span>
+                        </h3>
+                        <div class="space-y-2">
+                            ${items.map(item => `
+                                <div onclick="toggleChecklistItem(${item.id})" 
+                                     class="flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition ${item.checked ? 'bg-slate-100 text-slate-400 line-through' : 'bg-slate-50 hover:bg-slate-100 text-slate-800'}">
+                                    <input type="checkbox" ${item.checked ? 'checked' : ''} 
+                                           class="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500 pointer-events-none">
+                                    <span class="text-xs md:text-sm font-medium flex-1">${item.text}</span>
+                                    <button onclick="event.stopPropagation(); deleteChecklistItem(${item.id})" 
+                                            class="text-slate-300 hover:text-red-500 p-1 text-xs" title="삭제">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleChecklistItem(id) {
+            userChecklist = userChecklist.map(item => item.id === id ? { ...item, checked: !item.checked } : item);
+            saveAndRefreshChecklist();
+        }
+
+        function deleteChecklistItem(id) {
+            userChecklist = userChecklist.filter(item => item.id !== id);
+            saveAndRefreshChecklist();
+        }
+
+        function addCustomChecklistItem() {
+            const input = document.getElementById('new-checklist-input');
+            const categorySelect = document.getElementById('new-checklist-category');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            const newItem = {
+                id: Date.now(),
+                category: categorySelect.value,
+                text: text,
+                checked: false
+            };
+
+            userChecklist.push(newItem);
+            input.value = '';
+            saveAndRefreshChecklist();
+        }
+
+        function saveAndRefreshChecklist() {
+            localStorage.setItem('gongju_checklist_v1', JSON.stringify(userChecklist));
+            renderChecklist();
+        }
+
+        // Render Budget & Expense Tracker Function
+        function renderBudget() {
+            const tableBody = document.getElementById('expense-table-body');
+            
+            let totalKrw = 0;
+            userExpenses.forEach(exp => {
+                totalKrw += Number(exp.amount);
+            });
+
+            // Display metrics
+            document.getElementById('budget-total-krw').innerText = `${totalKrw.toLocaleString()} 원`;
+            document.getElementById('spent-total-krw').innerText = `${totalKrw.toLocaleString()} 원`;
+
+            // Reference benchmark budget: 450,000 KRW
+            const benchmarkKrw = 450000;
+            const remainingKrw = benchmarkKrw - totalKrw;
+
+            document.getElementById('remaining-krw').innerText = `${remainingKrw.toLocaleString()} 원`;
+
+            // Render Table
+            if (userExpenses.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="p-6 text-center text-slate-400">등록된 지출 내역이 없습니다. 위 작성란에서 지출을 기록해 보세요.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = userExpenses.map(exp => {
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3 font-medium text-slate-700">${exp.date}</td>
+                        <td class="p-3">
+                            <span class="bg-slate-100 text-slate-800 text-[11px] px-2 py-0.5 rounded font-semibold">
+                                ${exp.category}
+                            </span>
+                        </td>
+                        <td class="p-3 font-bold text-slate-900">${exp.title}</td>
+                        <td class="p-3 text-right font-bold text-brand-700">${Number(exp.amount).toLocaleString()} 원</td>
+                        <td class="p-3 text-center">
+                            <button onclick="deleteExpense(${exp.id})" class="text-slate-300 hover:text-red-600 transition p-1">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function handleAddExpense(e) {
+            e.preventDefault();
+            const date = document.getElementById('exp-date').value;
+            const title = document.getElementById('exp-title').value.trim();
+            const category = document.getElementById('exp-category').value;
+            const amount = parseFloat(document.getElementById('exp-amount').value);
+
+            if (!title || isNaN(amount)) return;
+
+            const newExp = {
+                id: Date.now(),
+                date: date,
+                category: category,
+                title: title,
+                amount: amount
+            };
+
+            userExpenses.unshift(newExp);
+            localStorage.setItem('gongju_expenses_v1', JSON.stringify(userExpenses));
+
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-amount').value = '';
+
+            renderBudget();
+        }
+
+        function deleteExpense(id) {
+            userExpenses = userExpenses.filter(e => e.id !== id);
+            localStorage.setItem('gongju_expenses_v1', JSON.stringify(userExpenses));
+            renderBudget();
+        }
+
+        function resetBudgetToDefault() {
+            userExpenses = [...defaultExpenses];
+            localStorage.setItem('gongju_expenses_v1', JSON.stringify(userExpenses));
+            renderBudget();
+        }
+    </script>
+</body>
+</html>
